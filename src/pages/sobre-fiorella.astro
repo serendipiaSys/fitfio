@@ -21,7 +21,7 @@ const hayFirma = fs.existsSync(path.join(process.cwd(), 'public', sobre.firma));
   </section>
 
   <section class="container-x py-10 text-center">
-    <p class="text-[18px] uppercase tracking-[0.03em] md:text-[20px]" data-reveal>{sobre.frase}</p>
+    <p class="text-[18px] uppercase tracking-[0.03em] md:text-[20px]" data-reveal="blur">{sobre.frase}</p>
     <p class="mt-2 text-[12px] uppercase" data-reveal style="--delay:100ms">– {sobre.nombre}</p>
   </section>
 
@@ -35,7 +35,7 @@ const hayFirma = fs.existsSync(path.join(process.cwd(), 'public', sobre.firma));
       ))}
       {hayFirma && <img src={sobre.firma} alt="Firma" class="mt-8 h-16 w-auto self-start" />}
     </div>
-    <div class="aspect-[4/6] md:aspect-auto md:min-h-[640px]"><Img src={sobre.img} alt={sobre.nombre} /></div>
+    <div class="aspect-[4/6] md:aspect-auto md:min-h-[640px]" data-reveal="image"><Img src={sobre.img} alt={sobre.nombre} /></div>
   </section>
 
   <div class="mt-6"><CtaImage titulo={sobre.cta.titulo} boton={sobre.cta.boton} href={sobre.cta.href} img={sobre.cta.img} variante="link" /></div>

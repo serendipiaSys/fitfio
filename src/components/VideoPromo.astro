@@ -20,6 +20,7 @@ const enabled = Boolean(videoPromo.youtube || videoPromo.mp4);
   </div>
 )}
 <script>
+  document.addEventListener('astro:page-load', () => {
   const m = document.getElementById('video-promo');
   if (m && !sessionStorage.getItem('five-video-visto')) {
     const box = m.querySelector<HTMLElement>('[data-box]')!;
@@ -37,4 +38,5 @@ const enabled = Boolean(videoPromo.youtube || videoPromo.mp4);
     m.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => set(false)));
     document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
   }
+  });
 </script>

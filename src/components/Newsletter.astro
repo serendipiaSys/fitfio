@@ -17,6 +17,7 @@ import { newsletter, waLink } from '../data/site';
 </section>
 )}
 <script>
+  document.addEventListener('astro:page-load', () => {
   const f = document.getElementById('newsletter') as HTMLFormElement | null;
   if (f && !f.getAttribute('action')) {
     f.addEventListener('submit', (e) => {
@@ -25,4 +26,5 @@ import { newsletter, waLink } from '../data/site';
       window.open(f.dataset.wa + encodeURIComponent(email), '_blank');
     });
   }
+  });
 </script>

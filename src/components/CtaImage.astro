@@ -5,10 +5,10 @@ interface Props { titulo: string; boton: string; href: string; img: string; vari
 const { titulo, boton, href, img, variante = 'boton' } = Astro.props;
 ---
 <section class="relative aspect-[390/520] overflow-hidden text-white md:aspect-[1440/560]">
-  <div class="absolute inset-0"><Img src={img} alt="" tone="dark" /></div>
+  <div class="absolute inset-0" data-parallax="0.15"><div class="h-full"><Img src={img} alt="" tone="dark" /></div></div>
   <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"></div>
   <div class="absolute inset-x-0 bottom-10 px-5 text-center md:bottom-14">
-    <h2 class="h-page mx-auto max-w-xl" data-reveal>{titulo}</h2>
+    <h2 class="h-page mx-auto max-w-xl" data-reveal="blur">{titulo}</h2>
     {variante === 'boton'
       ? <a href={href} class="btn-white mt-5 !py-2 !text-[11px] !normal-case" data-reveal style="--delay:120ms">{boton}</a>
       : <a href={href} class="mt-4 inline-block border-b border-white pb-0.5 text-[12px] uppercase tracking-[0.05em]" data-reveal style="--delay:120ms">{boton}</a>}

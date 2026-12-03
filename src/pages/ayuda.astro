@@ -9,9 +9,9 @@ const resolve = (h: string) => (h === 'wa' ? waLink() : h === 'ig' ? contacto.in
 <Base title="Ayuda">
   <section class="container-x pt-6">
     <h1 class="h-page text-center" data-reveal>{ayuda.enlacesTitulo}</h1>
-    <div class="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-8 md:grid-cols-4">
+    <div data-stagger="90" class="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-8 md:grid-cols-4">
       {ayuda.enlaces.map((e, i) => (
-        <a href={resolve(e.href)} target={e.href.startsWith('/') ? undefined : '_blank'} rel="noopener" class="group text-center" data-reveal style={`--delay:${i * 80}ms`}>
+        <a href={resolve(e.href)} target={e.href.startsWith('/') ? undefined : '_blank'} rel="noopener" class="group text-center" data-reveal="scale">
           <Icon name={e.icono} class="mx-auto h-14 w-14 text-camel transition group-hover:scale-105" />
           <p class="mt-4 text-[15px]">{e.label}</p>
         </a>

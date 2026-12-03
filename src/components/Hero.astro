@@ -8,8 +8,8 @@ import { hero } from '../data/site';
   {hero.slides.map((s, i) => (
     <div data-slide class:list={['col-start-1 row-start-1', i === 0 && 'is-active']} aria-roledescription="diapositiva" aria-label={`${i + 1} de ${hero.slides.length}`}>
       <div class="relative aspect-square md:aspect-[1440/600]">
-        <div class="absolute inset-0 hidden md:block"><Img src={s.img} alt={s.alt} eager={i === 0} tone="dark" /></div>
-        <div class="absolute inset-0 md:hidden"><Img src={s.imgMobile} alt={s.alt} eager={i === 0} tone="dark" /></div>
+        <div data-kenburns class="absolute inset-0 hidden md:block"><Img src={s.img} alt={s.alt} eager={i === 0} tone="dark" /></div>
+        <div data-kenburns class="absolute inset-0 md:hidden"><Img src={s.imgMobile} alt={s.alt} eager={i === 0} tone="dark" /></div>
         {s.titulo && (
           <div class="container-x absolute inset-0 flex items-end pb-16 md:items-center md:pb-0">
             <div data-slide-text class="max-w-sm md:ml-[3%]">

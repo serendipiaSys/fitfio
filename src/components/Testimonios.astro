@@ -8,7 +8,7 @@ import { testimonios } from '../data/site';
   {testimonios.items.map((t, i) => (
     <figure data-slide class:list={['col-start-1 row-start-1', i === 0 && 'is-active']}>
       <div class="relative aspect-[390/560] md:aspect-[1440/600]">
-        <div class="absolute inset-0"><Img src={t.img} alt="" tone="dark" /></div>
+        <div data-kenburns class="absolute inset-0"><Img src={t.img} alt="" tone="dark" /></div>
         <div class="container-x absolute inset-0 flex items-start justify-center pt-10 md:items-center md:justify-end md:pt-0">
           <div data-slide-text class="max-w-md text-center md:mr-[3%] md:text-right">
             <p class="text-[11px] uppercase tracking-[0.08em]">{t.titulo}</p>

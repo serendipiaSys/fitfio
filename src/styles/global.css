@@ -45,12 +45,37 @@
   transition-delay: var(--delay, 0ms);
 }
 [data-reveal].is-visible { opacity: 1; transform: none; }
+[data-reveal="fade"] { transform: none; }
+[data-reveal="scale"] { transform: scale(.94); }
+[data-reveal="left"] { transform: translateX(-28px); }
+[data-reveal="right"] { transform: translateX(28px); }
+[data-reveal="blur"] { filter: blur(10px); transform: translateY(10px); transition-property: opacity, transform, filter; }
+[data-reveal="blur"].is-visible { filter: none; }
+/* Imagen: cortina que se abre de abajo hacia arriba + leve acercamiento */
+/* (el recorte va en el hijo: si se recorta el contenedor, el navegador no lo detecta como visible) */
+[data-reveal="image"] { opacity: 1; transform: none; overflow: hidden; }
+[data-reveal="image"] > * { clip-path: inset(100% 0 0 0); transform: scale(1.15);
+  transition: clip-path 1.3s cubic-bezier(.7,0,.2,1), transform 1.8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--delay, 0ms); }
+[data-reveal="image"].is-visible > * { clip-path: inset(0 0 0 0); transform: none; }
+
+/* Parallax: la imagen interna se mueve con JS; arranca algo agrandada para no mostrar bordes */
+[data-parallax] { overflow: hidden; }
+[data-parallax] > * { transform: scale(1.18); will-change: transform; }
+
+/* Transición entre páginas */
+::view-transition-old(root) { animation: 280ms ease both vt-out; }
+::view-transition-new(root) { animation: 420ms ease both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* ───────── Carrusel (portada y testimonios) ───────── */
 [data-slide] { opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
 [data-slide].is-active { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 0s; z-index: 1; }
 [data-slide] [data-slide-text] > * { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 [data-slide].is-active [data-slide-text] > * { opacity: 1; transform: none; }
+/* Acercamiento lento de la foto activa */
+[data-slide] [data-kenburns] { transform: scale(1.06); transition: transform 7s ease-out; }
+[data-slide].is-active [data-kenburns] { transform: scale(1); }
 [data-slide].is-active [data-slide-text] > *:nth-child(2) { transition-delay: .12s; }
 [data-slide].is-active [data-slide-text] > *:nth-child(3) { transition-delay: .24s; }
 [data-slide].is-active [data-slide-text] > *:nth-child(4) { transition-delay: .36s; }
@@ -66,6 +91,7 @@ img[data-lazy].is-loaded { opacity: 1; }
 #drawer.is-open [data-drawer-item] { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal], [data-slide], [data-slide] *, img[data-lazy], [data-drawer-item] { transition: none !important; transform: none !important; }
-  [data-reveal], img[data-lazy] { opacity: 1; }
+  [data-reveal], [data-reveal] > *, [data-slide], [data-slide] *, img[data-lazy], [data-drawer-item], [data-parallax] > * { transition: none !important; transform: none !important; filter: none !important; }
+  [data-reveal], [data-reveal] > *, img[data-lazy] { opacity: 1; clip-path: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

@@ -6,7 +6,7 @@ import { banner, contacto, waLink } from '../data/site';
 import { md } from '../lib/md';
 ---
 <section class="container-x py-16 md:py-20">
-  <div class="relative mx-auto grid max-w-[1120px] items-center overflow-hidden rounded-[28px] bg-cocoa text-white md:grid-cols-[1.2fr_1fr]" data-reveal>
+  <div class="relative mx-auto grid max-w-[1120px] items-center overflow-hidden rounded-[28px] bg-cocoa text-white md:grid-cols-[1.2fr_1fr]" data-reveal="scale">
     <div class="p-8 md:p-14">
       <h2 class="text-[34px] font-bold leading-[1.05] md:text-[48px]" set:html={md(banner.titulo)} />
       <p class="mt-5 max-w-sm text-[15px] leading-relaxed opacity-90">{banner.texto}</p>

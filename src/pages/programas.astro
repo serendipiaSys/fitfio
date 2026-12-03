@@ -7,9 +7,9 @@ import { programas } from '../data/site';
 <Base title={programas.titulo}>
   <section class="container-x pb-16 pt-6">
     <h1 class="h-page text-center" data-reveal>{programas.titulo}</h1>
-    <div class="mt-6 flex flex-wrap justify-center gap-4">
+    <div data-stagger="110" class="mt-6 flex flex-wrap justify-center gap-4">
       {programas.items.map((p, i) => (
-        <a href={p.href} class="group relative block aspect-[10/11] w-full overflow-hidden sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)]" data-reveal style={`--delay:${(i % 3) * 90}ms`}>
+        <a href={p.href} class="group relative block aspect-[10/11] w-full overflow-hidden sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)]" data-reveal="scale">
           <div class="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]"><Img src={p.img} alt={p.titulo} tone="dark" /></div>
           <div class="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 flex flex-col items-center px-4 pb-6 text-center text-white">

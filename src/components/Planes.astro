@@ -4,9 +4,9 @@ import { planes, waLink, mostrarIncluyeEnPlanes } from '../data/site';
 const fmt = (n: number) => '$' + n.toLocaleString('es-UY');
 ---
 <section id="planes" class="scroll-mt-16 container-x py-14 md:py-16">
-  <div class="mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-3 md:gap-16">
+  <div data-stagger="130" class="mx-auto grid max-w-5xl items-start gap-8 md:grid-cols-3 md:gap-16">
     {planes.map((p, i) => (
-      <article class="mx-auto flex w-full flex-col md:max-w-[250px] border border-espresso/20 pb-7 text-center  " data-reveal style={`--delay:${i * 100}ms`}>
+      <article class="mx-auto flex w-full flex-col md:max-w-[250px] border border-espresso/20 pb-7 text-center  " data-reveal="scale">
         {p.destacado ? (
           <div class="-mx-px -mt-px">
             {p.etiqueta && <p class="bg-espresso py-1 text-[11px] font-bold uppercase italic tracking-[0.04em] text-white">{p.etiqueta}</p>}
