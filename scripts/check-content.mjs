@@ -16,8 +16,8 @@ for (const f of [...srcFiles, ...walk(path.join(root, 'public'))]) {
   if (!/\.(astro|ts|css|mjs|js|svg|html|txt)$/.test(f)) continue;
   fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
     const where = `${rel}:${i + 1}`;
-    if (/^\s*(\/\*\*|\*)/.test(line)) return; // comentarios de documentación
     if (prohibidas.test(line)) problemas.push(`[referencia] ${where}  ${line.trim().slice(0, 90)}`);
+    if (/^\s*(\/\*\*|\*)/.test(line)) return; // comentarios de documentación: solo se revisa la referencia
     if (/TODO/.test(line)) problemas.push(`[pendiente] ${where}  ${line.trim().slice(0, 90)}`);
     if (/placeholder:\s*true/.test(line)) problemas.push(`[testimonio de ejemplo] ${where}`);
     if (/precio:\s*null as number \| null,\s*\/\/ TODO/.test(line)) {} // ya cubierto por TODO

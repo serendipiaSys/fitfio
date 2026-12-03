@@ -1,0 +1,23 @@
+---
+/** Imagen + texto en dos columnas (image-with-text-split). */
+import Img from './Img.astro';
+import { md } from '../lib/md';
+interface Props {
+  titulo: string; texto?: string | string[]; img: string; alt?: string;
+  imgSide?: 'left' | 'right'; bg?: 'white' | 'sand'; imgFit?: 'cover' | 'contain'; full?: boolean;
+}
+const { titulo, texto = [], img, alt = '', imgSide = 'right', bg = 'white', imgFit = 'contain', full = false } = Astro.props;
+const parrafos = Array.isArray(texto) ? texto : [texto];
+---
+<section class:list={['grid md:grid-cols-2', bg === 'sand' ? 'bg-sand' : 'bg-white', !full && 'container-x py-14 md:py-20']}>
+  <div class:list={['flex items-center', 'order-2', imgSide === 'left' ? 'md:order-2' : 'md:order-1', full ? 'px-5 py-14 md:px-8 lg:px-12' : 'py-6 md:pr-16']}>
+    <div class="max-w-xl">
+      <h2 class="text-[26px] font-normal uppercase leading-snug tracking-[0.025em] md:text-[24px]" data-reveal>{titulo}</h2>
+      {parrafos.map((t, k) => <p class="mt-4 text-[15px] leading-relaxed" data-reveal style={`--delay:${100 + k * 80}ms`} set:html={md(t)} />)}
+      <slot />
+    </div>
+  </div>
+  <div class:list={['order-1', imgSide === 'left' ? 'md:order-1' : 'md:order-2', full ? 'aspect-[4/3] md:aspect-auto md:min-h-[520px]' : 'mx-auto aspect-square w-full max-w-[560px]']}>
+    <Img src={img} alt={alt} class={imgFit === 'contain' ? '!object-contain' : ''} />
+  </div>
+</section>

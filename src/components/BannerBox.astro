@@ -1,0 +1,20 @@
+---
+/** Recuadro redondeado de color con imagen a la derecha ("Descarga la App"). */
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { banner, contacto, waLink } from '../data/site';
+import { md } from '../lib/md';
+---
+<section class="container-x py-16 md:py-20">
+  <div class="relative mx-auto grid max-w-[1120px] items-center overflow-hidden rounded-[28px] bg-cocoa text-white md:grid-cols-[1.2fr_1fr]" data-reveal>
+    <div class="p-8 md:p-14">
+      <h2 class="text-[34px] font-bold leading-[1.05] md:text-[48px]" set:html={md(banner.titulo)} />
+      <p class="mt-5 max-w-sm text-[15px] leading-relaxed opacity-90">{banner.texto}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={waLink()} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-[13px] transition hover:bg-black"><Icon name="whatsapp" class="h-5 w-5" /> WhatsApp</a>
+        <a href={contacto.instagram} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-[13px] transition hover:bg-black"><Icon name="instagram" class="h-5 w-5" /> Instagram</a>
+      </div>
+    </div>
+    <div class="h-64 md:h-full md:min-h-[340px]"><Img src={banner.img} alt="" class="!object-contain !object-bottom" tone="dark" /></div>
+  </div>
+</section>

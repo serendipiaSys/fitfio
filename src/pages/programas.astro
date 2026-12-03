@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import CtaImage from '../components/CtaImage.astro';
+import { programas } from '../data/site';
+---
+<Base title={programas.titulo}>
+  <section class="container-x pb-16 pt-6">
+    <h1 class="h-page text-center" data-reveal>{programas.titulo}</h1>
+    <div class="mt-6 flex flex-wrap justify-center gap-4">
+      {programas.items.map((p, i) => (
+        <a href={p.href} class="group relative block aspect-[10/11] w-full overflow-hidden sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)]" data-reveal style={`--delay:${(i % 3) * 90}ms`}>
+          <div class="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]"><Img src={p.img} alt={p.titulo} tone="dark" /></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 flex flex-col items-center px-4 pb-6 text-center text-white">
+            <h2 class="text-[30px] font-bold leading-none drop-shadow md:text-[34px]">{p.titulo}</h2>
+            <span class="btn-solid mt-6 !px-4 !py-1.5 !text-[10px]">{programas.boton}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaImage titulo={programas.cta.titulo} boton={programas.cta.boton} href={programas.cta.href} img={programas.cta.img} />
+</Base>

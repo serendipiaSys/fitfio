@@ -1,21 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Intro from '../components/Intro.astro';
-import Enfoques from '../components/Enfoques.astro';
+import ImageText from '../components/ImageText.astro';
+import Franja from '../components/Franja.astro';
 import Beneficios from '../components/Beneficios.astro';
 import Planes from '../components/Planes.astro';
-import Extras from '../components/Extras.astro';
 import Testimonios from '../components/Testimonios.astro';
-import Banner from '../components/Banner.astro';
+import BannerBox from '../components/BannerBox.astro';
+import { intro, franja } from '../data/site';
 ---
-<Base transparentHeader>
+<Base home>
   <Hero />
-  <Intro />
-  <Enfoques />
+  <ImageText titulo={intro.titulo} texto={intro.texto} img={intro.img} alt={intro.alt} />
+  <Franja img={franja.img} imgMobile={franja.imgMobile} alt={franja.alt} />
   <Beneficios />
   <Planes />
   <Testimonios />
-  <Extras />
-  <Banner />
+  <BannerBox />
 </Base>

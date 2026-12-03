@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Planes from '../components/Planes.astro';
+import { ayuda, contacto, waLink } from '../data/site';
+const resolve = (h: string) => (h === 'wa' ? waLink() : h === 'ig' ? contacto.instagram : h === 'mail' ? `mailto:${contacto.email}` : h);
+---
+<Base title="Ayuda">
+  <section class="container-x pt-6">
+    <h1 class="h-page text-center" data-reveal>{ayuda.enlacesTitulo}</h1>
+    <div class="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-8 md:grid-cols-4">
+      {ayuda.enlaces.map((e, i) => (
+        <a href={resolve(e.href)} target={e.href.startsWith('/') ? undefined : '_blank'} rel="noopener" class="group text-center" data-reveal style={`--delay:${i * 80}ms`}>
+          <Icon name={e.icono} class="mx-auto h-14 w-14 text-camel transition group-hover:scale-105" />
+          <p class="mt-4 text-[15px]">{e.label}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="container-x pt-16 md:pt-20">
+    <h2 class="h-page text-center" data-reveal>{ayuda.faqTitulo}</h2>
+    <p class="mx-auto mt-5 max-w-xl text-center text-[13px] leading-relaxed" data-reveal>{ayuda.faqIntro}</p>
+    <div class="mt-10"><Faq /></div>
+  </section>
+  <div class="pt-10"><Planes /></div>
+</Base>

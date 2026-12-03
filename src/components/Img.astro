@@ -12,7 +12,7 @@ const exists = fs.existsSync(path.join(process.cwd(), 'public', src));
 const file = src.split('/').pop();
 ---
 {exists ? (
-  <img src={src} alt={alt} class:list={['h-full w-full object-cover', cls]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img src={src} alt={alt} class:list={['h-full w-full object-cover', cls]} loading={eager ? 'eager' : 'lazy'} decoding="async" data-lazy onload="this.classList.add('is-loaded')" />
 ) : (
   <div
     role="img"

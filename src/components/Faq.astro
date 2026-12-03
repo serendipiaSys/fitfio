@@ -1,17 +1,16 @@
 ---
 import Icon from './Icon.astro';
 import { faqs } from '../data/site';
-interface Props { limit?: number; }
-const { limit } = Astro.props;
-const list = limit ? faqs.slice(0, limit) : faqs;
 ---
-<div class="divide-y divide-espresso/15 border-y border-espresso/15">
-  {list.map((f) => (
-    <details class="group py-6" data-reveal>
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-sm uppercase tracking-[0.2em] text-espresso">
-        {f.p}<Icon name="plus" class="h-5 w-5 shrink-0 transition-transform duration-500 group-open:rotate-45" />
+<div class="mx-auto max-w-[760px] divide-y divide-espresso/20 border-y border-espresso/20">
+  {faqs.map((f) => (
+    <details class="group" data-reveal>
+      <summary class="flex cursor-pointer list-none items-center gap-3 py-5 text-[15px]">
+        <Icon name={f.icono} class="h-4 w-4 shrink-0 opacity-70" />
+        <span class="flex-1">{f.p}</span>
+        <Icon name="plus" class="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-45" />
       </summary>
-      <p class="mt-4 max-w-2xl leading-relaxed text-ink/75">{f.r}</p>
+      <p class="pb-5 pl-7 pr-8 text-[14px] leading-relaxed opacity-90">{f.r}</p>
     </details>
   ))}
 </div>

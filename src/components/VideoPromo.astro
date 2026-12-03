@@ -1,0 +1,40 @@
+---
+/** Ventana emergente con video, una vez por visita. Se configura en `videoPromo` (site.ts). */
+import Icon from './Icon.astro';
+import { videoPromo } from '../data/site';
+const enabled = Boolean(videoPromo.youtube || videoPromo.mp4);
+---
+{enabled && (
+  <div id="video-promo" data-delay={videoPromo.demoraMs} class="pointer-events-none fixed inset-0 z-[80] grid place-items-center p-5 opacity-0 transition-opacity duration-500" role="dialog" aria-modal="true" aria-label="Video" aria-hidden="true">
+    <div data-close class="absolute inset-0 bg-ink/70 backdrop-blur-sm"></div>
+    <div data-box class="relative w-full max-w-3xl translate-y-6 transition-transform duration-500">
+      <button data-close aria-label="Cerrar video" class="absolute -top-12 right-0 p-2 text-cream"><Icon name="close" class="h-7 w-7" /></button>
+      <div class="aspect-video w-full bg-ink">
+        {videoPromo.youtube ? (
+          <iframe data-src={`https://www.youtube-nocookie.com/embed/${videoPromo.youtube}?autoplay=1&rel=0`} title="Video FIVÉ" class="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        ) : (
+          <video data-video src={videoPromo.mp4} class="h-full w-full object-cover" controls playsinline muted></video>
+        )}
+      </div>
+    </div>
+  </div>
+)}
+<script>
+  const m = document.getElementById('video-promo');
+  if (m && !sessionStorage.getItem('five-video-visto')) {
+    const box = m.querySelector<HTMLElement>('[data-box]')!;
+    const iframe = m.querySelector<HTMLIFrameElement>('iframe');
+    const video = m.querySelector<HTMLVideoElement>('video');
+    const set = (open: boolean) => {
+      m.classList.toggle('opacity-0', !open);
+      m.classList.toggle('pointer-events-none', !open);
+      m.setAttribute('aria-hidden', String(!open));
+      box.classList.toggle('translate-y-6', !open);
+      if (open) { if (iframe) iframe.src = iframe.dataset.src!; video?.play().catch(() => {}); }
+      else { if (iframe) iframe.src = ''; video?.pause(); sessionStorage.setItem('five-video-visto', '1'); }
+    };
+    setTimeout(() => set(true), Number(m.dataset.delay || 2500));
+    m.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+  }
+</script>

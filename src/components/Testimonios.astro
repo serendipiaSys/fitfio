@@ -1,45 +1,25 @@
 ---
+/** Testimonios: banners con foto y texto a la derecha. */
 import Img from './Img.astro';
+import SlideNav from './SlideNav.astro';
 import { testimonios } from '../data/site';
 ---
-<section class="relative overflow-hidden bg-espresso py-28 text-cream md:py-40" data-slider>
-  <div class="absolute inset-0 opacity-40"><Img src={testimonios.img} alt="" tone="dark" /></div>
-  <div class="absolute inset-0 bg-espresso/60"></div>
-  <div class="container-x relative">
-    <h2 class="h-serif mx-auto max-w-2xl text-center text-4xl md:text-5xl" data-reveal>{testimonios.titulo}</h2>
-    <div class="relative mx-auto mt-14 grid max-w-3xl">
-      {testimonios.items.map((t, i) => (
-        <figure data-slide class:list={['col-start-1 row-start-1 text-center transition-all duration-1000', i === 0 ? '' : 'pointer-events-none translate-y-4 opacity-0']}>
-          <p class="text-camel tracking-[0.4em]" aria-label="5 estrellas">★★★★★</p>
-          <blockquote class="mt-6 font-serif text-2xl font-light leading-snug md:text-3xl">“{t.texto}”</blockquote>
-          <figcaption class="mt-8 text-[11px] uppercase tracking-[0.35em] opacity-80">{t.autora}</figcaption>
-        </figure>
-      ))}
-    </div>
-    <div class="mt-12 flex justify-center gap-3">
-      {testimonios.items.map((_, i) => (
-        <button data-dot aria-label={`Testimonio ${i + 1}`} class:list={['h-px w-10 transition-all duration-500', i === 0 ? 'bg-cream' : 'bg-cream/30']}></button>
-      ))}
-    </div>
-  </div>
+<section data-slideshow data-autoplay={testimonios.autoplay} aria-roledescription="carrusel" class="relative grid overflow-hidden bg-espresso text-white">
+  {testimonios.items.map((t, i) => (
+    <figure data-slide class:list={['col-start-1 row-start-1', i === 0 && 'is-active']}>
+      <div class="relative aspect-[390/560] md:aspect-[1440/600]">
+        <div class="absolute inset-0"><Img src={t.img} alt="" tone="dark" /></div>
+        <div class="container-x absolute inset-0 flex items-start justify-center pt-10 md:items-center md:justify-end md:pt-0">
+          <div data-slide-text class="max-w-md text-center md:mr-[3%] md:text-right">
+            <p class="text-[11px] uppercase tracking-[0.08em]">{t.titulo}</p>
+            <blockquote class="mt-2 text-[15px] leading-relaxed">{t.texto}</blockquote>
+            <p class="mt-2 text-lg tracking-[0.1em] text-[#f5c542]" aria-label="5 estrellas">★★★★★</p>
+            <figcaption class="mt-1 text-[14px]">{t.fecha} · {t.autora}</figcaption>
+          </div>
+        </div>
+      </div>
+    </figure>
+  ))}
+  <SlideNav count={testimonios.items.length} class="absolute inset-x-0 bottom-4 z-10 md:bottom-5" />
 </section>
-<script>
-  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
-    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
-    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
-    let i = 0;
-    const go = (n: number) => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => {
-        const on = k === i;
-        s.classList.toggle('opacity-0', !on);
-        s.classList.toggle('translate-y-4', !on);
-        s.classList.toggle('pointer-events-none', !on);
-      });
-      dots.forEach((d, k) => { d.classList.toggle('bg-cream', k === i); d.classList.toggle('bg-cream/30', k !== i); });
-    };
-    dots.forEach((d, k) => d.addEventListener('click', () => { go(k); reset(); }));
-    let t = setInterval(() => go(i + 1), 6000);
-    const reset = () => { clearInterval(t); t = setInterval(() => go(i + 1), 6000); };
-  });
-</script>
+<script>import '../scripts/slideshow';</script>

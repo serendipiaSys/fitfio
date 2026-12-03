@@ -1,32 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
-import Banner from '../components/Banner.astro';
+import CtaImage from '../components/CtaImage.astro';
 import { sobre } from '../data/site';
+import { md } from '../lib/md';
+import fs from 'node:fs';
+import path from 'node:path';
+const hayFirma = fs.existsSync(path.join(process.cwd(), 'public', sobre.firma));
 ---
-<Base title={sobre.eyebrow}>
-  <section class="grid md:grid-cols-2">
-    <div class="aspect-[4/5] md:aspect-auto md:min-h-[90vh]" data-zoom><div class="h-full"><Img src={sobre.img} alt="Fiorella" eager /></div></div>
-    <div class="flex items-center px-6 py-20 md:px-16 lg:px-24">
-      <div class="max-w-lg">
-        <p class="eyebrow text-cocoa" data-reveal>{sobre.eyebrow}</p>
-        <h1 class="h-serif mt-6 text-5xl text-espresso md:text-6xl" data-reveal style="--delay:100ms">{sobre.titulo}</h1>
-        {sobre.texto.map((t, i) => <p class="mt-6 leading-relaxed text-ink/80" data-reveal style={`--delay:${200 + i * 100}ms`}>{t}</p>)}
+<Base title={`Conocé a ${sobre.nombre}`}>
+  <section class="relative aspect-square overflow-hidden text-white md:aspect-[1440/720]">
+    <div class="absolute inset-0 hidden md:block"><Img src={sobre.bannerImg} alt={sobre.nombre} eager tone="dark" /></div>
+    <div class="absolute inset-0 md:hidden"><Img src={sobre.bannerImgMobile} alt={sobre.nombre} eager tone="dark" /></div>
+    <div class="container-x absolute inset-0 flex items-end pb-10 md:items-center md:pb-0">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.06em]" data-reveal>{sobre.bannerEyebrow}</p>
+        <h1 class="h-page mt-2" data-reveal style="--delay:100ms">{sobre.nombre}</h1>
       </div>
     </div>
   </section>
-  <section class="bg-sand py-24">
-    <div class="container-x grid items-center gap-16 md:grid-cols-[1fr_1.2fr]">
-      <div class="grid gap-10">
-        {sobre.valores.map((v, i) => (
-          <div class="border-t border-espresso/20 pt-6" data-reveal style={`--delay:${i * 120}ms`}>
-            <h2 class="h-display text-2xl text-espresso">{v.titulo}</h2>
-            <p class="mt-2 text-ink/75">{v.texto}</p>
-          </div>
-        ))}
-      </div>
-      <div class="aspect-[4/3]" data-zoom><div class="h-full"><Img src={sobre.img2} alt="Fiorella entrenando" /></div></div>
-    </div>
+
+  <section class="container-x py-10 text-center">
+    <p class="text-[18px] uppercase tracking-[0.03em] md:text-[20px]" data-reveal>{sobre.frase}</p>
+    <p class="mt-2 text-[12px] uppercase" data-reveal style="--delay:100ms">– {sobre.nombre}</p>
   </section>
-  <Banner />
+
+  <section class="container-x grid gap-10 pb-6 md:grid-cols-2 md:gap-14">
+    <div class="flex flex-col justify-center">
+      {sobre.bloques.map((b) => (
+        <div class="mt-6 first:mt-0" data-reveal>
+          <h2 class="text-[13px] font-bold uppercase">{b.titulo}</h2>
+          {b.parrafos.map((t) => <p class="mt-3 text-[14px] leading-relaxed" set:html={md(t)} />)}
+        </div>
+      ))}
+      {hayFirma && <img src={sobre.firma} alt="Firma" class="mt-8 h-16 w-auto self-start" />}
+    </div>
+    <div class="aspect-[4/6] md:aspect-auto md:min-h-[640px]"><Img src={sobre.img} alt={sobre.nombre} /></div>
+  </section>
+
+  <div class="mt-6"><CtaImage titulo={sobre.cta.titulo} boton={sobre.cta.boton} href={sobre.cta.href} img={sobre.cta.img} variante="link" /></div>
 </Base>

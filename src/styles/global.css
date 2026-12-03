@@ -4,60 +4,68 @@
    Para cambiar colores o fuentes de todo el sitio, editá solo este bloque. */
 @theme {
   --color-cream: #f6f1eb;
-  --color-sand: #e8ddd1;
+  --color-sand: #e8ddd1;     /* franjas y recuadros de color suave */
   --color-stone: #dfd8c8;
-  --color-camel: #c8a288;
-  --color-cocoa: #805846;
-  --color-espresso: #5e3d30;
+  --color-camel: #c8a288;    /* encabezado del plan destacado */
+  --color-cocoa: #805846;    /* botones principales */
+  --color-espresso: #5e3d30; /* textos */
   --color-ink: #2a2323;
 
-  --font-display: "Jost", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
+  /* alto de la cabecera expandida (lo ajusta el script del Header) */
+  :root { --header-h: 100px; }
+  @media (min-width: 64rem) { :root { --header-h: 176px; } }
   html { scroll-behavior: smooth; }
-  body {
-    @apply bg-cream text-ink font-sans antialiased;
-    font-weight: 300;
-  }
-  ::selection { @apply bg-camel text-cream; }
+  body { @apply bg-white font-sans text-espresso antialiased; }
+  ::selection { @apply bg-camel text-white; }
 }
 
-@utility eyebrow { @apply font-display text-xs uppercase tracking-[0.35em] font-normal; }
-@utility h-display { @apply font-display uppercase font-light tracking-[0.12em] leading-[1.1]; }
-@utility h-serif { @apply font-serif italic font-light; }
-@utility container-x { @apply mx-auto w-full max-w-[1440px] px-5 md:px-10; }
+@utility container-x { @apply mx-auto w-full max-w-[1440px] px-5 md:px-8; }
+/* Título de sección: mayúsculas, peso normal, apenas espaciado */
+@utility h-section { @apply text-[26px] font-normal uppercase leading-tight tracking-[0.025em] md:text-[34px]; }
+@utility h-page { @apply text-[32px] font-normal uppercase leading-tight tracking-[0.025em] md:text-[42px]; }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-xs uppercase tracking-[0.3em] font-normal transition-all duration-500 ease-out;
+  @apply inline-flex items-center justify-center px-6 py-3 text-[12.5px] uppercase tracking-[0.05em] transition-colors duration-300;
 }
-@utility btn-solid { @apply btn bg-espresso text-cream hover:bg-ink; }
-@utility btn-light { @apply btn bg-cream text-espresso hover:bg-sand; }
-@utility btn-outline { @apply btn border border-current hover:bg-espresso hover:text-cream hover:border-espresso; }
+@utility btn-solid { @apply btn bg-cocoa text-white hover:bg-espresso; }
+@utility btn-white { @apply btn bg-white text-espresso hover:bg-sand; }
+@utility btn-ghost { @apply btn rounded-full border border-white text-white hover:bg-white hover:text-espresso; }
+@utility pill-solid { @apply btn rounded-full bg-cocoa px-8 text-white hover:bg-espresso; }
+@utility pill-outline { @apply btn rounded-full border border-cocoa px-8 text-cocoa hover:bg-cocoa hover:text-white; }
 
-/* ───────── Animaciones de aparición al hacer scroll ───────── */
+/* ───────── Aparición al hacer scroll (bloques de texto, como Stiletto) ───────── */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1);
+  transform: translateY(16px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
   transition-delay: var(--delay, 0ms);
 }
 [data-reveal].is-visible { opacity: 1; transform: none; }
 
-[data-zoom] { overflow: hidden; }
-[data-zoom] > * { transform: scale(1.12); transition: transform 2.2s cubic-bezier(.2,.7,.2,1); }
-[data-zoom].is-visible > * { transform: scale(1); }
+/* ───────── Carrusel (portada y testimonios) ───────── */
+[data-slide] { opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
+[data-slide].is-active { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 0s; z-index: 1; }
+[data-slide] [data-slide-text] > * { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+[data-slide].is-active [data-slide-text] > * { opacity: 1; transform: none; }
+[data-slide].is-active [data-slide-text] > *:nth-child(2) { transition-delay: .12s; }
+[data-slide].is-active [data-slide-text] > *:nth-child(3) { transition-delay: .24s; }
+[data-slide].is-active [data-slide-text] > *:nth-child(4) { transition-delay: .36s; }
+[data-dot] { transition: transform .3s ease, opacity .3s ease; opacity: .55; }
+[data-dot].is-active { opacity: 1; transform: scale(1.35); }
+
+/* ───────── Fotos: fundido al terminar de cargar ───────── */
+img[data-lazy] { opacity: 0; transition: opacity .8s ease; }
+img[data-lazy].is-loaded { opacity: 1; }
+
+/* ───────── Menú del celular: opciones escalonadas ───────── */
+[data-drawer-item] { opacity: 0; transform: translateX(-12px); transition: opacity .45s ease, transform .45s ease; }
+#drawer.is-open [data-drawer-item] { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal], [data-zoom] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-reveal], [data-slide], [data-slide] *, img[data-lazy], [data-drawer-item] { transition: none !important; transform: none !important; }
+  [data-reveal], img[data-lazy] { opacity: 1; }
 }
-
-/* ───────── Marquesina ───────── */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 40s linear infinite; }
-
-/* Barra de scroll oculta en carruseles */
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }

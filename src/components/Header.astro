@@ -1,69 +1,97 @@
 ---
+/**
+ * Cabecera blanca:
+ *  Fila 1: redes + botón Comprar a la derecha, logo al centro (en celular: ☰ · logo · Comprar).
+ *  Fila 2 (compu): menú centrado con desplegable.
+ *  Al hacer scroll en compu se oculta la fila 1 y queda solo el menú.
+ */
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { nav } from '../data/site';
-interface Props { transparent?: boolean; }
-const { transparent = false } = Astro.props;
+import { nav, anuncio, contacto, waLink } from '../data/site';
+const redes = [
+  { icono: 'instagram', href: contacto.instagram, label: 'Instagram' },
+  contacto.tiktok && { icono: 'tiktok', href: contacto.tiktok, label: 'TikTok' },
+  { icono: 'whatsapp', href: waLink(), label: 'WhatsApp' },
+].filter(Boolean) as { icono: string; href: string; label: string }[];
 ---
-<header
-  id="site-header"
-  data-transparent={transparent ? 'true' : 'false'}
-  data-solid={transparent ? 'false' : 'true'}
-  class:list={[
-    'group fixed inset-x-0 top-0 z-50 transition-colors duration-500 data-[solid=true]:bg-cream/95 data-[solid=true]:text-ink data-[solid=true]:shadow-[0_1px_0_rgba(42,35,35,.08)] data-[solid=true]:backdrop-blur',
-    transparent ? 'text-cream' : 'text-ink',
-  ]}
->
-  <div class="container-x grid h-20 grid-cols-[1fr_auto_1fr] items-center">
-    <div class="flex items-center">
-      <button id="menu-open" class="-ml-2 p-2 lg:hidden" aria-label="Abrir menú"><Icon name="menu" class="h-6 w-6" /></button>
-      <nav class="hidden gap-8 lg:flex">
-        {nav.slice(0, 3).map((i) => (
-          <a href={i.href} class="text-[11px] uppercase tracking-[0.25em] opacity-90 transition hover:opacity-60">{i.label}</a>
-        ))}
-      </nav>
+<header id="site-header" data-collapsed="false" class="group fixed inset-x-0 top-0 z-50 bg-white text-espresso transition-shadow duration-300 data-[collapsed=true]:shadow-[0_1px_0_rgba(94,61,48,.12)]">
+  {anuncio.texto && (
+    <div class="grid bg-espresso text-white transition-[grid-template-rows] duration-500 [grid-template-rows:1fr] group-data-[collapsed=true]:lg:[grid-template-rows:0fr]">
+      <div class="min-h-0 overflow-hidden"><a href={anuncio.link || '#'} class="block py-2 text-center text-[11px] uppercase tracking-[0.12em] hover:opacity-80">{anuncio.texto}</a></div>
     </div>
-    <a href="/" aria-label="Inicio"><Logo variant={transparent ? 'auto' : 'color'} /></a>
-    <div class="flex items-center justify-end gap-6">
-      <nav class="hidden gap-8 lg:flex">
-        {nav.slice(3).map((i) => (
-          <a href={i.href} class="text-[11px] uppercase tracking-[0.25em] opacity-90 transition hover:opacity-60">{i.label}</a>
-        ))}
-      </nav>
-      <a href="/#planes" class="border border-current px-4 py-2 text-[10px] uppercase tracking-[0.3em] transition hover:bg-espresso hover:text-cream hover:border-espresso">Comprar</a>
+  )}
+
+  <!-- Fila 1 -->
+  <div class="grid transition-[grid-template-rows] duration-500 [grid-template-rows:1fr] group-data-[collapsed=true]:lg:[grid-template-rows:0fr]">
+    <div class="min-h-0 overflow-hidden">
+      <div class="container-x relative grid h-[100px] grid-cols-[1fr_auto_1fr] items-center lg:h-[118px]">
+        <div><button id="menu-open" aria-label="Abrir menú" class="-ml-2 p-2 lg:hidden"><Icon name="menu" class="h-6 w-6" /></button></div>
+        <a href="/" aria-label="Inicio" class="lg:pt-4"><Logo class="h-9 lg:h-[50px]" /></a>
+        <div class="flex justify-end lg:self-stretch lg:flex-col lg:items-end lg:justify-start lg:gap-3 lg:pt-3">
+          <div class="hidden gap-2.5 lg:flex">
+            {redes.map((r) => <a href={r.href} target="_blank" rel="noopener" aria-label={r.label} class="transition hover:opacity-60"><Icon name={r.icono} class="h-[18px] w-[18px]" /></a>)}
+          </div>
+          <a href="/#planes" class="btn-solid !px-3 !py-4 !text-[10px] lg:!px-7 lg:!py-3.5 lg:!text-[13px]">Comprar</a>
+        </div>
+      </div>
     </div>
   </div>
+
+  <!-- Fila 2: menú (compu) -->
+  <nav class="hidden lg:block" aria-label="Principal">
+    <ul class="container-x flex h-[58px] items-center justify-center gap-8">
+      {nav.map((i) => (
+        <li class="group/item relative">
+          <a href={i.href} class="flex items-center gap-1 py-2 text-[14px] uppercase tracking-[0.01em] transition hover:opacity-60">
+            {i.label}{i.hijos && <Icon name="chevron" class="h-3 w-3" />}
+          </a>
+          {i.hijos && (
+            <ul class="invisible absolute left-1/2 top-full min-w-48 -translate-x-1/2 translate-y-1 bg-white py-3 opacity-0 shadow-[0_8px_24px_rgba(94,61,48,.12)] transition-all duration-300 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100 group-focus-within/item:visible group-focus-within/item:opacity-100">
+              {i.hijos.map((h) => <li><a href={h.href} class="block px-5 py-2 text-[13px] uppercase transition hover:bg-sand/60">{h.label}</a></li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
 </header>
 
-<div id="drawer" class="pointer-events-none fixed inset-0 z-[60] lg:hidden" aria-hidden="true">
+<!-- Menú lateral (celular) -->
+<div id="drawer" class="pointer-events-none fixed inset-0 z-[60]" aria-hidden="true">
   <div data-backdrop class="absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-500"></div>
-  <aside data-panel class="absolute inset-y-0 left-0 flex w-[85%] max-w-sm -translate-x-full flex-col bg-cream p-8 transition-transform duration-500 ease-out">
+  <aside data-panel class="absolute inset-y-0 left-0 flex w-[85%] max-w-sm -translate-x-full flex-col bg-white p-6 transition-transform duration-500 ease-out">
     <div class="flex items-center justify-between">
-      <Logo />
+      <Logo class="h-7" />
       <button id="menu-close" class="p-2" aria-label="Cerrar menú"><Icon name="close" class="h-6 w-6" /></button>
     </div>
-    <nav class="mt-14 flex flex-col gap-6">
-      {nav.map((i) => <a href={i.href} class="font-display text-lg uppercase tracking-[0.2em] text-espresso">{i.label}</a>)}
+    <nav class="mt-10 flex flex-col divide-y divide-espresso/10 border-y border-espresso/10">
+      {nav.flatMap((i) => (i.hijos ? i.hijos : [i])).map((i, k) => (
+        <a href={i.href} data-drawer-item style={`transition-delay:${120 + k * 60}ms`} class="py-4 text-[14px] uppercase">{i.label}</a>
+      ))}
     </nav>
-    <a href="/#planes" class="btn-solid mt-auto">Ver planes</a>
+    <div class="mt-8 flex gap-5" data-drawer-item style="transition-delay:480ms">
+      {redes.map((r) => <a href={r.href} target="_blank" rel="noopener" aria-label={r.label}><Icon name={r.icono} class="h-5 w-5" /></a>)}
+    </div>
   </aside>
 </div>
 
 <script>
   const header = document.getElementById('site-header')!;
-  if (header.dataset.transparent === 'true') {
-    const onScroll = () => {
-      const solid = window.scrollY > 40;
-      header.dataset.solid = String(solid);
-      header.classList.toggle('text-cream', !solid);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
+  const measure = () => {
+    if (header.dataset.collapsed === 'true') return;
+    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  };
+  const onScroll = () => { header.dataset.collapsed = String(window.scrollY > 80); };
+  measure();
+  window.addEventListener('resize', measure);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
   const drawer = document.getElementById('drawer')!;
   const panel = drawer.querySelector<HTMLElement>('[data-panel]')!;
   const backdrop = drawer.querySelector<HTMLElement>('[data-backdrop]')!;
   const toggle = (open: boolean) => {
+    drawer.classList.toggle('is-open', open);
     drawer.classList.toggle('pointer-events-none', !open);
     drawer.setAttribute('aria-hidden', String(!open));
     panel.classList.toggle('-translate-x-full', !open);
@@ -73,5 +101,6 @@ const { transparent = false } = Astro.props;
   document.getElementById('menu-open')?.addEventListener('click', () => toggle(true));
   document.getElementById('menu-close')?.addEventListener('click', () => toggle(false));
   backdrop.addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggle(false)));
 </script>

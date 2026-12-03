@@ -1,47 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
-import Marquee from '../components/Marquee.astro';
-import Enfoques from '../components/Enfoques.astro';
-import Beneficios from '../components/Beneficios.astro';
 import Planes from '../components/Planes.astro';
-import Faq from '../components/Faq.astro';
-import { programa } from '../data/site';
+import ImageText from '../components/ImageText.astro';
+import CtaStrip from '../components/CtaStrip.astro';
+import { programa, intro, sobre, waLink } from '../data/site';
+import { md } from '../lib/md';
+const fmt = (n: number) => '$' + n.toLocaleString('es-UY');
 ---
 <Base title={programa.nombre}>
-  <section class="container-x pb-10 pt-16 text-center md:pt-24">
-    <p class="eyebrow text-cocoa" data-reveal>Programa</p>
-    <h1 class="h-display mt-5 text-4xl text-espresso md:text-7xl" data-reveal style="--delay:100ms">{programa.nombre}</h1>
-  </section>
-  <Marquee text={programa.marquesina} />
-  <section class="grid md:grid-cols-2">
-    <div class="aspect-[4/5] md:aspect-auto md:min-h-[80vh]" data-zoom><div class="h-full"><Img src={programa.img} alt={programa.nombre} /></div></div>
-    <div class="flex items-center bg-sand px-6 py-20 md:px-16 lg:px-24">
-      <div class="max-w-lg">
-        <h2 class="h-serif text-4xl leading-tight text-espresso md:text-5xl" data-reveal>{programa.titulo}</h2>
-        <p class="mt-6 leading-relaxed text-ink/80" data-reveal style="--delay:100ms">{programa.texto}</p>
-        <p class="mt-6 text-sm leading-relaxed text-cocoa" data-reveal style="--delay:200ms">{programa.publico}</p>
-        <a href="#planes" class="btn-solid mt-10" data-reveal style="--delay:300ms">Ver planes</a>
-      </div>
+  <section class="relative aspect-square overflow-hidden text-white md:aspect-[1440/670]">
+    <div class="absolute inset-0 hidden md:block"><Img src={programa.bannerImg} alt={programa.nombre} eager tone="dark" /></div>
+    <div class="absolute inset-0 md:hidden"><Img src={programa.bannerImgMobile} alt={programa.nombre} eager tone="dark" /></div>
+    <div class="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+      <h1 class="text-[40px] font-bold leading-none md:text-[64px]" data-reveal>{programa.nombre}</h1>
+      <p class="mt-4 text-[13px] uppercase tracking-[0.12em] md:text-[16px]" data-reveal style="--delay:120ms">{programa.bannerTexto}</p>
     </div>
   </section>
-  <section class="bg-cream py-24">
-    <div class="container-x grid gap-12 md:grid-cols-3">
-      {programa.pasos.map((p, i) => (
-        <div data-reveal style={`--delay:${i * 120}ms`}>
-          <span class="h-serif text-6xl text-camel">0{i + 1}</span>
-          <h3 class="mt-4 font-display text-sm uppercase tracking-[0.25em] text-espresso">{p.titulo}</h3>
-          <p class="mt-3 leading-relaxed text-ink/75">{p.texto}</p>
+
+  <section class="bg-sand py-10 md:py-12">
+    <h2 class="h-section text-center" data-reveal>Detalles del programa</h2>
+    <div class="container-x mx-auto mt-8 grid max-w-4xl grid-cols-3 gap-4">
+      {programa.detalles.map((d, i) => (
+        <div class="text-center" data-reveal style={`--delay:${i * 100}ms`}>
+          <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-[20px] font-bold text-camel shadow-[0_4px_12px_rgba(94,61,48,.18)] md:h-20 md:w-20 md:text-[22px]">{d.valor}</div>
+          <p class="mt-3 text-[12px] md:text-[13px]">{d.label}</p>
         </div>
       ))}
     </div>
   </section>
-  <Enfoques />
-  <Beneficios />
-  <Planes eyebrow="Planes" titulo="Empezá hoy" />
-  <section class="container-x max-w-4xl py-24">
-    <h2 class="h-display mb-12 text-center text-3xl text-espresso md:text-4xl" data-reveal>Preguntas frecuentes</h2>
-    <Faq limit={4} />
-    <div class="mt-10 text-center"><a href="/preguntas-frecuentes" class="btn-outline text-espresso">Ver todas</a></div>
+
+  <section class="container-x max-w-3xl py-10 md:py-12">
+    <h2 class="text-[28px] font-normal md:text-[32px]" data-reveal>{programa.nombre}</h2>
+    {programa.descripcion.map((t, k) => <p class="mt-3 text-[14px] leading-relaxed" data-reveal style={`--delay:${k * 60}ms`} set:html={md(t)} />)}
   </section>
+
+  <Planes />
+
+  <ImageText full bg="sand" imgSide="left" titulo={programa.splitTitulo} texto={intro.texto} img={programa.splitImg} />
+  <ImageText full titulo={`Conocé más de ${sobre.nombre}`} texto={sobre.bloques[0].parrafos} img={programa.sobreImg} imgFit="cover" />
+
+  <section class="container-x grid gap-10 py-14 md:grid-cols-2">
+    {programa.extras.map((x) => (
+      <article id={x.id} class="scroll-mt-24 grid grid-cols-[120px_1fr] gap-5 md:grid-cols-[160px_1fr]" data-reveal>
+        <div class="aspect-square"><Img src={x.img} alt={x.titulo} /></div>
+        <div>
+          <h3 class="text-[16px] uppercase">{x.titulo}</h3>
+          <p class="mt-1 text-[18px] font-bold">{fmt(x.precio)}</p>
+          <p class="mt-2 text-[13px] leading-relaxed">{x.texto}</p>
+          <a href={x.link || waLink(`Hola Fiorella! Quiero: ${x.titulo}`)} target="_blank" rel="noopener" class="pill-outline mt-4 !py-2 !text-[11px]">Comprar</a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <CtaStrip titulo={programa.franjaCta.titulo} texto={programa.franjaCta.texto} boton={programa.franjaCta.boton} href={programa.franjaCta.href} />
 </Base>

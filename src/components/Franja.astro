@@ -1,0 +1,9 @@
+---
+import Img from './Img.astro';
+interface Props { img: string; imgMobile?: string; alt?: string; }
+const { img, imgMobile, alt = '' } = Astro.props;
+---
+<section class="bg-sand">
+  <div class:list={['aspect-[1440/600]', imgMobile && 'hidden md:block']}><Img src={img} alt={alt} /></div>
+  {imgMobile && <div class="aspect-[390/500] md:hidden"><Img src={imgMobile} alt={alt} /></div>}
+</section>

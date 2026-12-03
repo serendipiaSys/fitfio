@@ -1,19 +1,21 @@
 ---
 import { newsletter, waLink } from '../data/site';
 ---
-<section class="border-t border-espresso/10 bg-cream py-20">
+{newsletter.mostrar && (
+<section class="border-t border-espresso/10 bg-sand py-16">
   <div class="container-x grid items-center gap-10 md:grid-cols-2">
     <div>
-      <h2 class="h-display text-2xl text-espresso md:text-3xl">{newsletter.titulo}</h2>
-      <p class="mt-4 max-w-md leading-relaxed text-ink/75">{newsletter.texto}</p>
+      <h2 class="h-section">{newsletter.titulo}</h2>
+      <p class="mt-4 max-w-md leading-relaxed opacity-80">{newsletter.texto}</p>
     </div>
     <form id="newsletter" action={newsletter.action || undefined} method="post" data-wa={waLink('Hola! Quiero sumarme a la comunidad de FIVÉ. Mi correo es: ')} class="flex w-full border-b border-espresso/40 focus-within:border-espresso">
       <label for="nl-email" class="sr-only">Tu correo electrónico</label>
-      <input id="nl-email" name="email" type="email" required placeholder="Tu correo electrónico" class="w-full bg-transparent py-4 text-sm outline-none placeholder:text-ink/45" />
+      <input id="nl-email" name="email" type="email" required placeholder="Tu correo electrónico" class="w-full bg-transparent py-4 text-sm outline-none placeholder:text-espresso/50" />
       <button class="shrink-0 py-4 pl-6 text-[11px] uppercase tracking-[0.3em] text-espresso transition hover:opacity-60">Suscribirme</button>
     </form>
   </div>
 </section>
+)}
 <script>
   const f = document.getElementById('newsletter') as HTMLFormElement | null;
   if (f && !f.getAttribute('action')) {
