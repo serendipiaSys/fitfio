@@ -1,0 +1,15 @@
+---
+import Img from './Img.astro';
+import { intro } from '../data/site';
+---
+<section id="intro" class="grid md:grid-cols-2">
+  <div class="aspect-[4/5] md:aspect-auto md:min-h-[85vh]" data-zoom><div class="h-full"><Img src={intro.img} alt={intro.alt} /></div></div>
+  <div class="flex items-center bg-sand px-6 py-20 md:px-16 lg:px-24">
+    <div class="max-w-lg">
+      <p class="eyebrow text-cocoa" data-reveal>{intro.eyebrow}</p>
+      <h2 class="h-serif mt-6 text-4xl leading-tight text-espresso md:text-5xl" data-reveal style="--delay:100ms">{intro.titulo}</h2>
+      {intro.texto.map((t, i) => <p class="mt-6 leading-relaxed text-ink/80" data-reveal style={`--delay:${200 + i * 100}ms`}>{t}</p>)}
+      <a href="/programa" class="btn-outline mt-10 text-espresso" data-reveal style="--delay:400ms">Conocé el programa</a>
+    </div>
+  </div>
+</section>

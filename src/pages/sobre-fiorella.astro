@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Banner from '../components/Banner.astro';
+import { sobre } from '../data/site';
+---
+<Base title={sobre.eyebrow}>
+  <section class="grid md:grid-cols-2">
+    <div class="aspect-[4/5] md:aspect-auto md:min-h-[90vh]" data-zoom><div class="h-full"><Img src={sobre.img} alt="Fiorella" eager /></div></div>
+    <div class="flex items-center px-6 py-20 md:px-16 lg:px-24">
+      <div class="max-w-lg">
+        <p class="eyebrow text-cocoa" data-reveal>{sobre.eyebrow}</p>
+        <h1 class="h-serif mt-6 text-5xl text-espresso md:text-6xl" data-reveal style="--delay:100ms">{sobre.titulo}</h1>
+        {sobre.texto.map((t, i) => <p class="mt-6 leading-relaxed text-ink/80" data-reveal style={`--delay:${200 + i * 100}ms`}>{t}</p>)}
+      </div>
+    </div>
+  </section>
+  <section class="bg-sand py-24">
+    <div class="container-x grid items-center gap-16 md:grid-cols-[1fr_1.2fr]">
+      <div class="grid gap-10">
+        {sobre.valores.map((v, i) => (
+          <div class="border-t border-espresso/20 pt-6" data-reveal style={`--delay:${i * 120}ms`}>
+            <h2 class="h-display text-2xl text-espresso">{v.titulo}</h2>
+            <p class="mt-2 text-ink/75">{v.texto}</p>
+          </div>
+        ))}
+      </div>
+      <div class="aspect-[4/3]" data-zoom><div class="h-full"><Img src={sobre.img2} alt="Fiorella entrenando" /></div></div>
+    </div>
+  </section>
+  <Banner />
+</Base>

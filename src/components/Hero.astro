@@ -1,0 +1,22 @@
+---
+import Img from './Img.astro';
+import { hero } from '../data/site';
+---
+<section class="relative h-[100svh] min-h-[620px] max-h-[980px] w-full overflow-hidden bg-espresso text-cream">
+  <div class="absolute inset-0" data-zoom>
+    <div class="h-full w-full">
+      <div class="hidden h-full md:block"><Img src={hero.img} alt={hero.alt} eager tone="dark" /></div>
+      <div class="h-full md:hidden"><Img src={hero.imgMobile} alt={hero.alt} eager tone="dark" /></div>
+    </div>
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-ink/30"></div>
+  <div class="container-x relative flex h-full flex-col justify-end pb-20 md:pb-28">
+    <p class="eyebrow mb-6 opacity-90" data-reveal>{hero.eyebrow}</p>
+    <h1 class="h-display max-w-3xl whitespace-pre-line text-4xl sm:text-5xl md:text-7xl" data-reveal style="--delay:120ms">{hero.titulo}</h1>
+    <p class="mt-6 max-w-md text-base leading-relaxed opacity-90 md:text-lg" data-reveal style="--delay:240ms">{hero.texto}</p>
+    <div class="mt-10" data-reveal style="--delay:360ms"><a href={hero.cta.href} class="btn-light">{hero.cta.label}</a></div>
+  </div>
+  <a href="#intro" class="absolute bottom-8 right-5 hidden items-center gap-3 text-[10px] uppercase tracking-[0.35em] opacity-80 md:right-10 md:flex">
+    Scroll <span class="block h-10 w-px animate-pulse bg-cream"></span>
+  </a>
+</section>

@@ -1,0 +1,20 @@
+---
+/**
+ * Logo FIVÉ (PNG transparente).
+ * variant: 'color' = fondos claros · 'claro' = fondos oscuros · 'auto' = cabecera (claro sobre la portada, color al hacer scroll)
+ */
+import { marca } from '../data/site';
+interface Props { class?: string; variant?: 'color' | 'claro' | 'auto'; withTagline?: boolean; }
+const { class: cls = 'h-6 md:h-7', variant = 'color', withTagline = false } = Astro.props;
+---
+<span class="inline-flex flex-col items-start leading-none">
+  {variant === 'auto' ? (
+    <span class="relative inline-block">
+      <img src="/img/logo-claro.png" alt={marca.nombre} class:list={['w-auto transition-opacity duration-500 group-data-[solid=true]:opacity-0', cls]} width="1200" height="379" />
+      <img src="/img/logo.png" alt="" aria-hidden="true" class:list={['absolute inset-0 w-auto opacity-0 transition-opacity duration-500 group-data-[solid=true]:opacity-100', cls]} width="1200" height="379" />
+    </span>
+  ) : (
+    <img src={variant === 'claro' ? '/img/logo-claro.png' : '/img/logo.png'} alt={marca.nombre} class:list={['w-auto', cls]} width="1200" height="379" />
+  )}
+  {withTagline && <span class="mt-3 font-display text-[9px] uppercase tracking-[0.4em] opacity-80">{marca.bajada} · {marca.firma}</span>}
+</span>

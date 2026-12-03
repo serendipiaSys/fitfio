@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import { planes, waLink } from '../data/site';
+interface Props { titulo?: string; eyebrow?: string; }
+const { titulo = 'Elegí tu plan', eyebrow = 'Planes' } = Astro.props;
+const fmt = (n: number) => '$' + n.toLocaleString('es-UY');
+---
+<section id="planes" class="scroll-mt-20 bg-stone/60 py-24 md:py-32">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow text-cocoa" data-reveal>{eyebrow}</p>
+      <h2 class="h-display mt-5 text-3xl text-espresso md:text-5xl" data-reveal style="--delay:100ms">{titulo}</h2>
+    </div>
+    <div class="mx-auto mt-16 grid max-w-6xl items-stretch gap-6 md:grid-cols-3">
+      {planes.map((p, i) => (
+        <article
+          class:list={[
+            'relative flex flex-col p-8 transition-transform duration-500 hover:-translate-y-1 md:p-10',
+            p.destacado ? 'bg-espresso text-cream shadow-[0_30px_60px_-30px_rgba(42,35,35,.6)] md:-my-4 md:py-14' : 'bg-cream text-ink',
+          ]}
+          data-reveal
+          style={`--delay:${i * 120}ms`}
+        >
+          {p.etiqueta && <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-camel px-4 py-1.5 text-[10px] uppercase tracking-[0.3em] text-espresso">{p.etiqueta}</span>}
+          <h3 class="font-display text-sm uppercase tracking-[0.3em]">{p.nombre}</h3>
+          <div class="mt-8 flex items-baseline gap-1">
+            {p.precio != null ? (
+              <><span class="font-display text-5xl font-light">{fmt(p.precio)}</span><span class="text-sm opacity-70">{p.periodo}</span></>
+            ) : (
+              <span class="h-serif text-4xl">Próximamente</span>
+            )}
+          </div>
+          <p class="mt-2 text-sm opacity-70">{p.detallePago}</p>
+          <ul class:list={['mt-8 flex-1 space-y-4 border-t pt-8 text-sm', p.destacado ? 'border-cream/20' : 'border-espresso/15']}>
+            {p.incluye.map((x) => (
+              <li class="flex gap-3"><Icon name="check" class:list={['mt-0.5 h-4 w-4 shrink-0', p.destacado ? 'text-camel' : 'text-cocoa']} />{x}</li>
+            ))}
+          </ul>
+          <a
+            href={p.link || waLink(`Hola Fiorella! Quiero el ${p.nombre} de FIVÉ`)}
+            target="_blank"
+            rel="noopener"
+            class:list={['mt-10 w-full', p.destacado ? 'btn-light' : 'btn-solid']}
+          >Comprar ahora</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/site';
+interface Props { transparent?: boolean; }
+const { transparent = false } = Astro.props;
+---
+<header
+  id="site-header"
+  data-transparent={transparent ? 'true' : 'false'}
+  data-solid={transparent ? 'false' : 'true'}
+  class:list={[
+    'group fixed inset-x-0 top-0 z-50 transition-colors duration-500 data-[solid=true]:bg-cream/95 data-[solid=true]:text-ink data-[solid=true]:shadow-[0_1px_0_rgba(42,35,35,.08)] data-[solid=true]:backdrop-blur',
+    transparent ? 'text-cream' : 'text-ink',
+  ]}
+>
+  <div class="container-x grid h-20 grid-cols-[1fr_auto_1fr] items-center">
+    <div class="flex items-center">
+      <button id="menu-open" class="-ml-2 p-2 lg:hidden" aria-label="Abrir menú"><Icon name="menu" class="h-6 w-6" /></button>
+      <nav class="hidden gap-8 lg:flex">
+        {nav.slice(0, 3).map((i) => (
+          <a href={i.href} class="text-[11px] uppercase tracking-[0.25em] opacity-90 transition hover:opacity-60">{i.label}</a>
+        ))}
+      </nav>
+    </div>
+    <a href="/" aria-label="Inicio"><Logo variant={transparent ? 'auto' : 'color'} /></a>
+    <div class="flex items-center justify-end gap-6">
+      <nav class="hidden gap-8 lg:flex">
+        {nav.slice(3).map((i) => (
+          <a href={i.href} class="text-[11px] uppercase tracking-[0.25em] opacity-90 transition hover:opacity-60">{i.label}</a>
+        ))}
+      </nav>
+      <a href="/#planes" class="border border-current px-4 py-2 text-[10px] uppercase tracking-[0.3em] transition hover:bg-espresso hover:text-cream hover:border-espresso">Comprar</a>
+    </div>
+  </div>
+</header>
+
+<div id="drawer" class="pointer-events-none fixed inset-0 z-[60] lg:hidden" aria-hidden="true">
+  <div data-backdrop class="absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-500"></div>
+  <aside data-panel class="absolute inset-y-0 left-0 flex w-[85%] max-w-sm -translate-x-full flex-col bg-cream p-8 transition-transform duration-500 ease-out">
+    <div class="flex items-center justify-between">
+      <Logo />
+      <button id="menu-close" class="p-2" aria-label="Cerrar menú"><Icon name="close" class="h-6 w-6" /></button>
+    </div>
+    <nav class="mt-14 flex flex-col gap-6">
+      {nav.map((i) => <a href={i.href} class="font-display text-lg uppercase tracking-[0.2em] text-espresso">{i.label}</a>)}
+    </nav>
+    <a href="/#planes" class="btn-solid mt-auto">Ver planes</a>
+  </aside>
+</div>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  if (header.dataset.transparent === 'true') {
+    const onScroll = () => {
+      const solid = window.scrollY > 40;
+      header.dataset.solid = String(solid);
+      header.classList.toggle('text-cream', !solid);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  const drawer = document.getElementById('drawer')!;
+  const panel = drawer.querySelector<HTMLElement>('[data-panel]')!;
+  const backdrop = drawer.querySelector<HTMLElement>('[data-backdrop]')!;
+  const toggle = (open: boolean) => {
+    drawer.classList.toggle('pointer-events-none', !open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    panel.classList.toggle('-translate-x-full', !open);
+    backdrop.classList.toggle('opacity-0', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  document.getElementById('menu-open')?.addEventListener('click', () => toggle(true));
+  document.getElementById('menu-close')?.addEventListener('click', () => toggle(false));
+  backdrop.addEventListener('click', () => toggle(false));
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggle(false)));
+</script>
